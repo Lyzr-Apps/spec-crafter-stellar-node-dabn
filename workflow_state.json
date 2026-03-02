@@ -1,0 +1,74 @@
+{
+  "app_name": "SpecCraft AI",
+  "agents": {
+    "spec_orchestrator": {
+      "agent_id": "69a55276197f493b18f1ab32",
+      "name": "Spec Orchestrator",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a55253cbef6f6e657b7eb2",
+        "69a55253059a4ee7c52aac74"
+      ]
+    },
+    "requirements_gatherer": {
+      "agent_id": "69a55253cbef6f6e657b7eb2",
+      "name": "Requirements Gatherer Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "parent_agent_id": "69a55276197f493b18f1ab32"
+    },
+    "spec_writer": {
+      "agent_id": "69a55253059a4ee7c52aac74",
+      "name": "Spec Writer Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "parent_agent_id": "69a55276197f493b18f1ab32"
+    },
+    "doc_publisher": {
+      "agent_id": "69a55289f769d78fca6eb1ae",
+      "name": "Documentation Publisher Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_tools": true,
+      "tools": ["Notion", "GitHub"],
+      "tool_configs": [
+        {
+          "tool_name": "notion",
+          "tool_source": "composio",
+          "action_names": [
+            "NOTION_CREATE_NOTION_PAGE",
+            "NOTION_ADD_PAGE_CONTENT",
+            "NOTION_SEARCH_NOTION_PAGE",
+            "NOTION_UPDATE_PAGE"
+          ]
+        },
+        {
+          "tool_name": "github",
+          "tool_source": "composio",
+          "action_names": [
+            "GITHUB_CREATE_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER"
+          ]
+        }
+      ]
+    }
+  },
+  "agent_ids": [
+    "69a55276197f493b18f1ab32",
+    "69a55253cbef6f6e657b7eb2",
+    "69a55253059a4ee7c52aac74",
+    "69a55289f769d78fca6eb1ae"
+  ]
+}

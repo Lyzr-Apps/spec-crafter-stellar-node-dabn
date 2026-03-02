@@ -1,0 +1,87 @@
+{
+  "agent_name": "Spec Orchestrator",
+  "agent_id": "69a55276197f493b18f1ab32",
+  "description": "Coordinates the requirements gathering and spec writing sub-agents, manages the conversational flow, and aggregates the final structured specification for PM review",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": true,
+  "managed_agents": ["69a55253cbef6f6e657b7eb2", "69a55253059a4ee7c52aac74"],
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "conversation": [
+      {
+        "role": "string",
+        "content": "string"
+      }
+    ],
+    "specification": {
+      "title": "string",
+      "overview": "string",
+      "user_stories": [
+        {
+          "persona": "string",
+          "story": "string",
+          "priority": "string"
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion": "string",
+          "edge_cases": [
+            "string"
+          ]
+        }
+      ],
+      "design_ux_requirements": [
+        "string"
+      ],
+      "technical_notes": [
+        "string"
+      ],
+      "dependencies": [
+        "string"
+      ]
+    },
+    "message": "string"
+  },
+  "example_response": {
+    "status": "Current status: gathering_requirements, writing_spec, complete, needs_refinement",
+    "conversation": [
+      {
+        "role": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "specification": {
+      "title": "sample string",
+      "overview": "sample string",
+      "user_stories": [
+        {
+          "persona": "sample string",
+          "story": "sample string",
+          "priority": "sample string"
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion": "sample string",
+          "edge_cases": [
+            "sample string"
+          ]
+        }
+      ],
+      "design_ux_requirements": [
+        "sample string"
+      ],
+      "technical_notes": [
+        "sample string"
+      ],
+      "dependencies": [
+        "sample string"
+      ]
+    },
+    "message": "Message to the PM about the current status or next steps"
+  }
+}

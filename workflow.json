@@ -1,0 +1,86 @@
+{
+  "workflow": {
+    "name": "SpecCraft AI",
+    "description": "AI-powered feature specification generator that helps product managers transform rough ideas into comprehensive, structured specs through guided Q&A, then publishes to Notion and GitHub",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "PM Feature Idea",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "spec_orchestrator",
+        "type": "Agent",
+        "label": "Spec Orchestrator (Manager)",
+        "nodeCategory": "agent",
+        "agent_id": "69a55276197f493b18f1ab32",
+        "agent_name": "Spec Orchestrator",
+        "is_manager": true,
+        "managed_agents": [
+          "69a55253cbef6f6e657b7eb2",
+          "69a55253059a4ee7c52aac74"
+        ]
+      },
+      {
+        "id": "requirements_gatherer",
+        "type": "Agent",
+        "label": "Requirements Gatherer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a55253cbef6f6e657b7eb2",
+        "agent_name": "Requirements Gatherer Agent",
+        "is_sub_agent": true,
+        "parent_agent_id": "69a55276197f493b18f1ab32"
+      },
+      {
+        "id": "spec_writer",
+        "type": "Agent",
+        "label": "Spec Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a55253059a4ee7c52aac74",
+        "agent_name": "Spec Writer Agent",
+        "is_sub_agent": true,
+        "parent_agent_id": "69a55276197f493b18f1ab32"
+      },
+      {
+        "id": "doc_publisher",
+        "type": "Agent",
+        "label": "Documentation Publisher Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a55289f769d78fca6eb1ae",
+        "agent_name": "Documentation Publisher Agent",
+        "is_independent": true,
+        "has_tools": true,
+        "tools": ["Notion", "GitHub"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Published Specification",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "spec_orchestrator"
+      },
+      {
+        "source": "spec_orchestrator",
+        "target": "requirements_gatherer"
+      },
+      {
+        "source": "spec_orchestrator",
+        "target": "spec_writer"
+      },
+      {
+        "source": "spec_orchestrator",
+        "target": "doc_publisher"
+      },
+      {
+        "source": "doc_publisher",
+        "target": "output_node"
+      }
+    ]
+  }
+}

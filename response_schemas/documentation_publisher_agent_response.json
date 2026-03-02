@@ -1,0 +1,45 @@
+{
+  "agent_name": "Documentation Publisher Agent",
+  "agent_id": "69a55289f769d78fca6eb1ae",
+  "description": "After PM approval, creates or updates a Notion page with the formatted spec and commits a versioned markdown file to the designated GitHub repository with a descriptive commit message",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "has_tools": true,
+  "tools": ["Notion", "GitHub"],
+  "auto_generated": true,
+  "response_schema": {
+    "publish_status": "string",
+    "notion": {
+      "status": "string",
+      "page_url": "string",
+      "page_title": "string"
+    },
+    "github": {
+      "status": "string",
+      "commit_url": "string",
+      "repository": "string",
+      "file_path": "string",
+      "commit_message": "string"
+    },
+    "message": "string",
+    "version": "string"
+  },
+  "example_response": {
+    "publish_status": "Status: publishing, published, failed",
+    "notion": {
+      "status": "sample string",
+      "page_url": "sample string",
+      "page_title": "sample string"
+    },
+    "github": {
+      "status": "sample string",
+      "commit_url": "sample string",
+      "repository": "sample string",
+      "file_path": "sample string",
+      "commit_message": "sample string"
+    },
+    "message": "sample string",
+    "version": "sample string"
+  }
+}

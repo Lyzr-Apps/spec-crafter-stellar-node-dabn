@@ -1,0 +1,71 @@
+{
+  "agent_name": "Requirements Gatherer Agent",
+  "agent_id": "69a55253cbef6f6e657b7eb2",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "RequirementsGathererResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "clarifying_questions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Questions to ask the PM for more details"
+          },
+          "gathered_requirements": {
+            "type": "object",
+            "properties": {
+              "problem_context": { "type": "string" },
+              "target_personas": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "description": { "type": "string" },
+                    "pain_points": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  },
+                  "required": ["name", "description", "pain_points"],
+                  "additionalProperties": false
+                }
+              },
+              "functional_requirements": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "edge_cases": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "constraints": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "design_preferences": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["problem_context", "target_personas", "functional_requirements", "edge_cases", "constraints", "design_preferences"],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "description": "Status: needs_more_info or requirements_complete"
+          },
+          "summary": { "type": "string" }
+        },
+        "required": ["clarifying_questions", "gathered_requirements", "status", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
